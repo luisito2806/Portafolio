@@ -144,21 +144,24 @@
               <li><strong>Reports:</strong> daily profit, best sellers, payroll and worker credit, Excel export.</li>
               <li><strong>Built for the store:</strong> automatic daily backup, USB copy and a single-.exe installer that bundles Node.js and PostgreSQL, so it installs without internet and starts on its own on Windows.</li>
               <li><strong>Cloud dashboard:</strong> each store sends its sales over the internet or by USB, and the dashboard keeps every store’s data separate.</li>
-              <li>93 automated tests for the API, the database, money calculations and syncing.</li>
+              <li><strong>Store hardware:</strong> prints the receipt straight to the thermal printer (over the network, by USB on Windows or to a file) and opens the cash drawer only for cash sales by a cashier with their own register open.</li>
+              <li><strong>Safe updates:</strong> every database change is a numbered migration that takes a backup first, and on startup the app checks that no column is missing. Sessions are stored in PostgreSQL, so restarting the computer signs no one out.</li>
+              <li>110 automated tests for the API, the database, money calculations and syncing, plus 52 Playwright browser tests that use the app like a person would: ringing up sales, closing the register, importing from Excel, settling payroll. They run on their own in GitHub Actions on every change.</li>
             </ul>
             <details class="seguridad-proyecto">
-              <summary><svg class="candado" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Security</span><small>5 measures</small></summary>
+              <summary><svg class="candado" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Security</span><small>6 measures</small></summary>
               <div class="contenido-seguridad">
                 <ul>
                   <li>Passwords hashed with bcrypt. If the user doesn't exist, a dummy hash is compared so the response takes the same time and doesn't reveal which users exist.</li>
                   <li>Session in an httpOnly, SameSite=strict cookie that expires after 12 hours.</li>
                   <li>The server checks the role (admin or cashier) on every request; hiding a button is not the only protection.</li>
                   <li>Content-Security-Policy, X-Frame-Options and nosniff headers, and an API that only accepts JSON.</li>
+                  <li>Optional HTTPS with a Tailscale certificate for remote access from the city: the cookie is marked Secure, HSTS is sent and the unencrypted port is only reachable from the computer itself.</li>
                   <li>Queries through Sequelize (no hand-built SQL) and every sale in a transaction with row locks, so the till and inventory never end up half-saved.</li>
                 </ul>
               </div>
             </details>
-            <ul class="tecnologias"><li>Node.js</li><li>Express</li><li>Sequelize</li><li>PostgreSQL</li><li>ExcelJS</li><li>PowerShell</li></ul>
+            <ul class="tecnologias"><li>Node.js</li><li>Express</li><li>Sequelize</li><li>PostgreSQL</li><li>ExcelJS</li><li>PowerShell</li><li>Playwright</li></ul>
             <div class="enlaces">
               <a class="ver-galeria" href="galeria.html?p=minisuper">See gallery · 14 photos →</a>
               <a class="ver-vivo" href="https://minisuper-demo.onrender.com/" target="_blank" rel="noopener">See it live →</a>

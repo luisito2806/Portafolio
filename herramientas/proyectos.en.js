@@ -52,7 +52,9 @@ module.exports = {
       'Reports: daily profit, best sellers, payroll and worker credit, Excel export.',
       'Built for the store: automatic daily backup, USB copy and a single-.exe installer that bundles Node.js and PostgreSQL, so it installs without internet and starts on its own on Windows.',
       'Cloud dashboard: each store sends its sales over the internet or by USB, and the dashboard keeps every store’s data separate.',
-      '93 automated tests for the API, the database, money calculations and syncing.',
+      'Store hardware: prints the receipt straight to the thermal printer (over the network, by USB on Windows or to a file) and opens the cash drawer only for cash sales by a cashier with their own register open.',
+      'Safe updates: every database change is a numbered migration that takes a backup first, and on startup the app checks that no column is missing. Sessions are stored in PostgreSQL, so restarting the computer signs no one out.',
+      '110 automated tests for the API, the database, money calculations and syncing, plus 52 Playwright browser tests that use the app like a person would: ringing up sales, closing the register, importing from Excel, settling payroll. They run on their own in GitHub Actions on every change.',
     ],
     fotos: {
       '01-login': ['Sign-in.', 'Passwords are stored with bcrypt. If the user does not exist, the server compares against a dummy hash so the response takes the same time and does not reveal which users exist. The session is regenerated on login, and the cookie is httpOnly, SameSite=strict and lasts 12 hours.'],

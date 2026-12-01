@@ -173,7 +173,9 @@ window.PROYECTOS = {
     "Reportes: utilidad por día, más vendidos, nómina y crédito de trabajadores, exportación a Excel.",
     "Pensado para la tienda: respaldo automático diario, copia a USB y un instalador de un solo .exe que lleva Node.js y PostgreSQL adentro, así que se instala sin internet y arranca solo en Windows.",
     "Panel en la nube: cada tienda manda sus ventas por internet o por USB, y el panel mantiene separados los datos de cada tienda.",
-    "93 pruebas automáticas de la API, la base de datos, los cálculos de dinero y la sincronización."
+    "Equipo de la tienda: imprime el ticket directo en la impresora térmica (por red, por USB en Windows o a un archivo) y abre el cajón de dinero solo en ventas en efectivo del cajero con su caja abierta.",
+    "Actualizaciones sin sustos: cada cambio a la base es una migración numerada que primero saca un respaldo, y al arrancar se revisa que no falte ninguna columna. Las sesiones se guardan en PostgreSQL, así que reiniciar la computadora no saca a nadie.",
+    "110 pruebas automáticas de la API, la base de datos, los cálculos de dinero y la sincronización, y 52 pruebas de navegador con Playwright que usan la aplicación como una persona: vender, cerrar caja, importar de Excel, liquidar la nómina. Corren solas en GitHub Actions con cada cambio."
    ],
    "tecnologias": [
     "Node.js",
@@ -181,7 +183,8 @@ window.PROYECTOS = {
     "Sequelize",
     "PostgreSQL",
     "ExcelJS",
-    "PowerShell"
+    "PowerShell",
+    "Playwright"
    ],
    "repo": "https://github.com/luisito2806/minisuper",
    "demo": "https://minisuper-demo.onrender.com/",
@@ -192,6 +195,7 @@ window.PROYECTOS = {
      "Sesión en una cookie httpOnly y SameSite=strict que caduca a las 12 horas.",
      "El servidor revisa el rol (administrador o cajero) en cada petición; esconder un botón no es lo único que protege.",
      "Cabeceras Content-Security-Policy, X-Frame-Options y nosniff, y una API que solo acepta JSON.",
+     "HTTPS opcional con un certificado de Tailscale para entrar desde la ciudad: la cookie se marca Secure, se envía HSTS y el puerto sin cifrar queda solo para la propia computadora.",
      "Consultas con Sequelize (sin SQL armado a mano) y cada venta en una transacción con bloqueo de filas, para que caja e inventario nunca queden a medias."
     ],
     "mejora": []
@@ -1610,7 +1614,9 @@ window.PROYECTOS = {
     "Reports: daily profit, best sellers, payroll and worker credit, Excel export.",
     "Built for the store: automatic daily backup, USB copy and a single-.exe installer that bundles Node.js and PostgreSQL, so it installs without internet and starts on its own on Windows.",
     "Cloud dashboard: each store sends its sales over the internet or by USB, and the dashboard keeps every store’s data separate.",
-    "93 automated tests for the API, the database, money calculations and syncing."
+    "Store hardware: prints the receipt straight to the thermal printer (over the network, by USB on Windows or to a file) and opens the cash drawer only for cash sales by a cashier with their own register open.",
+    "Safe updates: every database change is a numbered migration that takes a backup first, and on startup the app checks that no column is missing. Sessions are stored in PostgreSQL, so restarting the computer signs no one out.",
+    "110 automated tests for the API, the database, money calculations and syncing, plus 52 Playwright browser tests that use the app like a person would: ringing up sales, closing the register, importing from Excel, settling payroll. They run on their own in GitHub Actions on every change."
    ],
    "tecnologias": [
     "Node.js",
@@ -1618,7 +1624,8 @@ window.PROYECTOS = {
     "Sequelize",
     "PostgreSQL",
     "ExcelJS",
-    "PowerShell"
+    "PowerShell",
+    "Playwright"
    ],
    "repo": "https://github.com/luisito2806/minisuper",
    "demo": "https://minisuper-demo.onrender.com/",
@@ -1629,6 +1636,7 @@ window.PROYECTOS = {
      "Session in an httpOnly, SameSite=strict cookie that expires after 12 hours.",
      "The server checks the role (admin or cashier) on every request; hiding a button is not the only protection.",
      "Content-Security-Policy, X-Frame-Options and nosniff headers, and an API that only accepts JSON.",
+     "Optional HTTPS with a Tailscale certificate for remote access from the city: the cookie is marked Secure, HSTS is sent and the unencrypted port is only reachable from the computer itself.",
      "Queries through Sequelize (no hand-built SQL) and every sale in a transaction with row locks, so the till and inventory never end up half-saved."
     ],
     "mejora": []
