@@ -12,6 +12,7 @@ module.exports = {
       { es: 'Sesión en una cookie httpOnly y SameSite=strict que caduca a las 12 horas.', en: 'Session in an httpOnly, SameSite=strict cookie that expires after 12 hours.' },
       { es: 'El servidor revisa el rol (administrador o cajero) en cada petición; esconder un botón no es lo único que protege.', en: 'The server checks the role (admin or cashier) on every request; hiding a button is not the only protection.' },
       { es: 'Cabeceras Content-Security-Policy, X-Frame-Options y nosniff, y una API que solo acepta JSON.', en: 'Content-Security-Policy, X-Frame-Options and nosniff headers, and an API that only accepts JSON.' },
+      { es: 'HTTPS opcional con un certificado de Tailscale para entrar desde la ciudad: la cookie se marca Secure, se envía HSTS y el puerto sin cifrar queda solo para la propia computadora.', en: 'Optional HTTPS with a Tailscale certificate for remote access from the city: the cookie is marked Secure, HSTS is sent and the unencrypted port is only reachable from the computer itself.' },
       { es: 'Consultas con Sequelize (sin SQL armado a mano) y cada venta en una transacción con bloqueo de filas, para que caja e inventario nunca queden a medias.', en: 'Queries through Sequelize (no hand-built SQL) and every sale in a transaction with row locks, so the till and inventory never end up half-saved.' },
     ],
   },

@@ -59,9 +59,11 @@ module.exports = [
       'Reportes: utilidad por día, más vendidos, nómina y crédito de trabajadores, exportación a Excel.',
       'Pensado para la tienda: respaldo automático diario, copia a USB y un instalador de un solo .exe que lleva Node.js y PostgreSQL adentro, así que se instala sin internet y arranca solo en Windows.',
       'Panel en la nube: cada tienda manda sus ventas por internet o por USB, y el panel mantiene separados los datos de cada tienda.',
-      '93 pruebas automáticas de la API, la base de datos, los cálculos de dinero y la sincronización.',
+      'Equipo de la tienda: imprime el ticket directo en la impresora térmica (por red, por USB en Windows o a un archivo) y abre el cajón de dinero solo en ventas en efectivo del cajero con su caja abierta.',
+      'Actualizaciones sin sustos: cada cambio a la base es una migración numerada que primero saca un respaldo, y al arrancar se revisa que no falte ninguna columna. Las sesiones se guardan en PostgreSQL, así que reiniciar la computadora no saca a nadie.',
+      '110 pruebas automáticas de la API, la base de datos, los cálculos de dinero y la sincronización, y 52 pruebas de navegador con Playwright que usan la aplicación como una persona: vender, cerrar caja, importar de Excel, liquidar la nómina. Corren solas en GitHub Actions con cada cambio.',
     ],
-    tecnologias: ['Node.js', 'Express', 'Sequelize', 'PostgreSQL', 'ExcelJS', 'PowerShell'],
+    tecnologias: ['Node.js', 'Express', 'Sequelize', 'PostgreSQL', 'ExcelJS', 'PowerShell', 'Playwright'],
     repo: GH + 'minisuper',
     fotos: [
       ['01-login', 'Inicio de sesión.'],
