@@ -325,27 +325,27 @@ window.PROYECTOS = {
    ],
    "aportes": [
     "Agenda sin empalmes: horario semanal, duración de cada servicio y horas bloqueadas; el servidor calcula qué horas quedan libres.",
-    "Seguridad: contraseña con hash, sesiones con token, precios que siempre vienen del servidor y protección contra XSS.",
+    "Seguridad: contraseña guardada como secreto de Cloudflare, sesiones con token, precios que siempre vienen del servidor y protección contra XSS.",
     "Avisos por WhatsApp con mensajes precargados.",
     "Lo trabajé por secciones, cada una en su propia rama y pull request."
    ],
    "tecnologias": [
-    "Node.js",
-    "Express",
-    "SQLite",
+    "Cloudflare Workers",
+    "Hono",
+    "D1 (SQLite)",
     "JavaScript",
     "HTML",
     "CSS"
    ],
    "repo": "https://github.com/luisito2806/PW",
-   "demo": "https://doo-barber.onrender.com/",
-   "demoNota": "Puedes hacer una reserva de prueba. Al estar en un servidor gratuito, puede tardar alrededor de un minuto en despertar.",
+   "demo": "https://doo-barber.doocitas.workers.dev/",
+   "demoNota": "Puedes hacer una reserva de prueba.",
    "seguridad": {
     "aplica": [
-     "Contraseña del dueño con scrypt y sal aleatoria, comparada en tiempo constante (timingSafeEqual).",
+     "La contraseña del dueño es un secreto de Cloudflare (no está en la base ni en el código) y se compara con hashes SHA-256 en tiempo constante.",
      "Después de 5 intentos fallidos desde la misma IP, el acceso se bloquea 15 minutos.",
      "Token de sesión aleatorio de 32 bytes; en la base solo se guarda su hash SHA-256 y caduca a los 7 días.",
-     "El precio de cada servicio sale de la base de datos, nunca del navegador, y el servidor rechaza citas que se empalman.",
+     "El precio de cada servicio sale de la base de datos, nunca del navegador, y la cita solo se guarda si el barbero sigue libre en ese instante (una sola instrucción SQL).",
      "escapeHtml en todo lo que se pinta, cabeceras X-Frame-Options y nosniff, y un código de cancelación aleatorio que no se puede adivinar."
     ],
     "mejora": []
@@ -379,7 +379,7 @@ window.PROYECTOS = {
      "archivo": "03b-confirmar",
      "src": "img/galeria/doo-barber/03b-confirmar.webp",
      "pie": "Paso 3: confirmar el turno con nombre y WhatsApp.",
-     "explicacion": "Al confirmar, el servidor vuelve a revisar la disponibilidad dentro de una fila de reservas que procesa una a la vez, así dos personas no pueden quedarse con el mismo turno. El precio nunca se toma del navegador: se lee de la base. Si el teléfono tiene 2 faltas sin aviso, no deja reservar.",
+     "explicacion": "Al confirmar, el servidor vuelve a revisar la disponibilidad en la misma instrucción SQL que guarda la cita, así dos personas que reservan al mismo tiempo no pueden quedarse con el mismo turno. El precio nunca se toma del navegador: se lee de la base. Si el teléfono tiene 2 faltas sin aviso, no deja reservar.",
      "w": 1366,
      "h": 820
     },
@@ -395,7 +395,7 @@ window.PROYECTOS = {
      "archivo": "05-login",
      "src": "img/galeria/doo-barber/05-login.webp",
      "pie": "Acceso al panel del dueño.",
-     "explicacion": "La contraseña del dueño se guarda con hash scrypt y sal aleatoria, y se compara en tiempo constante. Tras 5 intentos fallidos desde la misma IP se bloquea 15 minutos. Si no hay contraseña configurada, se genera una al azar y se muestra una sola vez.",
+     "explicacion": "La contraseña del dueño no está en la base ni en el código: es un secreto de Cloudflare y se compara con hashes SHA-256 en tiempo constante. Tras 5 intentos fallidos desde la misma IP se bloquea 15 minutos.",
      "w": 1366,
      "h": 820
     },
@@ -1766,27 +1766,27 @@ window.PROYECTOS = {
    ],
    "aportes": [
     "No double-booking: weekly hours, service duration and blocked hours; the server works out which times are free.",
-    "Security: hashed password, token sessions, prices that always come from the server and XSS protection.",
+    "Security: password kept as a Cloudflare secret, token sessions, prices that always come from the server and XSS protection.",
     "WhatsApp notifications with prefilled messages.",
     "I worked section by section, each on its own branch and pull request."
    ],
    "tecnologias": [
-    "Node.js",
-    "Express",
-    "SQLite",
+    "Cloudflare Workers",
+    "Hono",
+    "D1 (SQLite)",
     "JavaScript",
     "HTML",
     "CSS"
    ],
    "repo": "https://github.com/luisito2806/PW",
-   "demo": "https://doo-barber.onrender.com/",
-   "demoNota": "You can make a test booking. It runs on a free server, so it may take about a minute to wake up.",
+   "demo": "https://doo-barber.doocitas.workers.dev/",
+   "demoNota": "You can make a test booking.",
    "seguridad": {
     "aplica": [
-     "Owner's password hashed with scrypt and a random salt, compared in constant time (timingSafeEqual).",
+     "The owner's password is a Cloudflare secret (not in the database or the code), compared as SHA-256 hashes in constant time.",
      "After 5 failed attempts from the same IP, login is locked for 15 minutes.",
      "Random 32-byte session token; only its SHA-256 hash is stored, and it expires after 7 days.",
-     "Each service price comes from the database, never from the browser, and the server rejects overlapping bookings.",
+     "Each service price comes from the database, never from the browser, and a booking is only saved if the barber is still free at that instant (a single SQL statement).",
      "escapeHtml on everything rendered, X-Frame-Options and nosniff headers, and a random cancellation code that cannot be guessed."
     ],
     "mejora": []
@@ -1820,7 +1820,7 @@ window.PROYECTOS = {
      "archivo": "03b-confirmar",
      "src": "img/galeria/doo-barber/03b-confirmar.webp",
      "pie": "Step 3: confirm with name and WhatsApp.",
-     "explicacion": "On confirm, the server re-checks availability inside a booking queue that handles one request at a time, so two people can never get the same slot. The price is never taken from the browser: it is read from the database. A phone number with 2 no-shows cannot book.",
+     "explicacion": "On confirm, the server re-checks availability in the same SQL statement that saves the booking, so two people booking at once can never get the same slot. The price is never taken from the browser: it is read from the database. A phone number with 2 no-shows cannot book.",
      "w": 1366,
      "h": 820
     },
@@ -1836,7 +1836,7 @@ window.PROYECTOS = {
      "archivo": "05-login",
      "src": "img/galeria/doo-barber/05-login.webp",
      "pie": "Owner dashboard sign-in.",
-     "explicacion": "The owner’s password is stored as a salted scrypt hash and compared in constant time. After 5 failed attempts from the same IP, login is locked for 15 minutes. If no password is configured, a random one is generated and shown only once.",
+     "explicacion": "The owner’s password is never in the database or the code: it is a Cloudflare secret, compared as SHA-256 hashes in constant time. After 5 failed attempts from the same IP, login is locked for 15 minutes.",
      "w": 1366,
      "h": 820
     },

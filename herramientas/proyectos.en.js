@@ -75,7 +75,7 @@ module.exports = {
   },
 
   'doo-barber': {
-    demoNota: 'You can make a test booking. It runs on a free server, so it may take about a minute to wake up.',
+    demoNota: 'You can make a test booking.',
     etiqueta: 'Personal project',
     queEs: 'Appointment system for barbershops, designed to be sold to several businesses.',
     descripcion: [
@@ -83,7 +83,7 @@ module.exports = {
     ],
     aportes: [
       'No double-booking: weekly hours, service duration and blocked hours; the server works out which times are free.',
-      'Security: hashed password, token sessions, prices that always come from the server and XSS protection.',
+      'Security: password kept as a Cloudflare secret, token sessions, prices that always come from the server and XSS protection.',
       'WhatsApp notifications with prefilled messages.',
       'I worked section by section, each on its own branch and pull request.',
     ],
@@ -91,9 +91,9 @@ module.exports = {
       '01-reserva': ['Public booking page.', 'Public page for clients. Services, prices and durations come from the server; each shop sets its own color and logo from the dashboard.'],
       '02-servicio-y-barbero': ['Step 1: service and barber.', 'Step 1 of 3. Choosing a service sets its duration, which the server uses to work out which times fit before closing.'],
       '03-fecha-y-hora': ['Step 2: calendar and available times.', 'The server computes free times from weekly hours, the slot interval (15, 30 or 60 min), blocked days and hours, and each barber’s appointments, so no service overlaps another. Bookings are allowed up to 30 days ahead.'],
-      '03b-confirmar': ['Step 3: confirm with name and WhatsApp.', 'On confirm, the server re-checks availability inside a booking queue that handles one request at a time, so two people can never get the same slot. The price is never taken from the browser: it is read from the database. A phone number with 2 no-shows cannot book.'],
+      '03b-confirmar': ['Step 3: confirm with name and WhatsApp.', 'On confirm, the server re-checks availability in the same SQL statement that saves the booking, so two people booking at once can never get the same slot. The price is never taken from the browser: it is read from the database. A phone number with 2 no-shows cannot book.'],
       '04-reserva-celular': ['Booking on a phone.', 'Mobile-first, since most bookings happen on phones. Clients get a cancellation code to check or cancel their appointment, so nobody can see other people’s bookings by guessing numbers.'],
-      '05-login': ['Owner dashboard sign-in.', 'The owner’s password is stored as a salted scrypt hash and compared in constant time. After 5 failed attempts from the same IP, login is locked for 15 minutes. If no password is configured, a random one is generated and shown only once.'],
+      '05-login': ['Owner dashboard sign-in.', 'The owner’s password is never in the database or the code: it is a Cloudflare secret, compared as SHA-256 hashes in constant time. After 5 failed attempts from the same IP, login is locked for 15 minutes.'],
       '06-agenda': ['Weekly schedule with income, completed and pending appointments.', 'The session is a random 32-byte token; only its SHA-256 hash is stored, and it expires after 7 days. From the schedule, appointments are marked done or “no-show”, rescheduled or cancelled; rescheduling goes through the same overlap check.'],
       '07-nueva-cita': ['Recording a walk-in appointment.', 'For clients who walk in or call. The owner can record past appointments or clients with no-shows, but the no-overlap rule still applies.'],
       '08-bloqueos': ['Blocking whole days or ranges of hours.', 'Whole days or hour ranges can be blocked. If the day already has bookings, the system says how many and only cancels them if the owner confirms.'],

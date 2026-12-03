@@ -232,7 +232,7 @@ function etiquetas(p) {
     if (tec === 'Node.js') e.add('node').add('javascript');
     if (tec === 'PHP') e.add('php');
     if (tec === 'Java') e.add('java');
-    if (['MySQL', 'PostgreSQL', 'SQLite', 'Sequelize', 'PDO'].includes(tec)) e.add('bd');
+    if (['MySQL', 'PostgreSQL', 'SQLite', 'D1 (SQLite)', 'Sequelize', 'PDO'].includes(tec)) e.add('bd');
     if (['Socket.IO', 'WebSocket'].includes(tec)) e.add('tiempo-real');
   }
   if (p.demo) e.add('en-vivo');
