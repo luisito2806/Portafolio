@@ -338,8 +338,8 @@ window.PROYECTOS = {
     "CSS"
    ],
    "repo": "https://github.com/luisito2806/PW",
-   "demo": "https://doo-barber.onrender.com/",
-   "demoNota": "Puedes hacer una reserva de prueba. Es una copia aparte de la que enseño en las barberías, así que puedes probar con confianza.",
+   "demo": "https://doo-barber.doocitas.workers.dev/",
+   "demoNota": "Puedes hacer una reserva de prueba.",
    "seguridad": {
     "aplica": [
      "La contraseña del dueño es un secreto de Cloudflare (no está en la base ni en el código) y se compara con hashes SHA-256 en tiempo constante.",
@@ -1779,8 +1779,8 @@ window.PROYECTOS = {
     "CSS"
    ],
    "repo": "https://github.com/luisito2806/PW",
-   "demo": "https://doo-barber.onrender.com/",
-   "demoNota": "You can make a test booking. It is a separate copy from the one I show to barbershops, so feel free to try it.",
+   "demo": "https://doo-barber.doocitas.workers.dev/",
+   "demoNota": "You can make a test booking.",
    "seguridad": {
     "aplica": [
      "The owner's password is a Cloudflare secret (not in the database or the code), compared as SHA-256 hashes in constant time.",

@@ -75,7 +75,7 @@ module.exports = {
   },
 
   'doo-barber': {
-    demoNota: 'You can make a test booking. It is a separate copy from the one I show to barbershops, so feel free to try it.',
+    demoNota: 'You can make a test booking.',
     etiqueta: 'Personal project',
     queEs: 'Appointment system for barbershops, designed to be sold to several businesses.',
     descripcion: [

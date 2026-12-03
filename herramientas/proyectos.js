@@ -84,8 +84,8 @@ module.exports = [
   },
   {
     slug: 'doo-barber',
-    demo: 'https://doo-barber.onrender.com/',
-    demoNota: 'Puedes hacer una reserva de prueba. Es una copia aparte de la que enseño en las barberías, así que puedes probar con confianza.',
+    demo: 'https://doo-barber.doocitas.workers.dev/',
+    demoNota: 'Puedes hacer una reserva de prueba.',
     titulo: 'Doo Barber',
     etiqueta: 'Proyecto personal',
     queEs: 'Sistema de citas para barberías, pensado para venderse a varios negocios.',
