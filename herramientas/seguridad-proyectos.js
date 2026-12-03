@@ -18,10 +18,10 @@ module.exports = {
   },
   'doo-barber': {
     aplica: [
-      { es: 'Contraseña del dueño con scrypt y sal aleatoria, comparada en tiempo constante (timingSafeEqual).', en: "Owner's password hashed with scrypt and a random salt, compared in constant time (timingSafeEqual)." },
+      { es: 'La contraseña del dueño es un secreto de Cloudflare (no está en la base ni en el código) y se compara con hashes SHA-256 en tiempo constante.', en: "The owner's password is a Cloudflare secret (not in the database or the code), compared as SHA-256 hashes in constant time." },
       { es: 'Después de 5 intentos fallidos desde la misma IP, el acceso se bloquea 15 minutos.', en: 'After 5 failed attempts from the same IP, login is locked for 15 minutes.' },
       { es: 'Token de sesión aleatorio de 32 bytes; en la base solo se guarda su hash SHA-256 y caduca a los 7 días.', en: 'Random 32-byte session token; only its SHA-256 hash is stored, and it expires after 7 days.' },
-      { es: 'El precio de cada servicio sale de la base de datos, nunca del navegador, y el servidor rechaza citas que se empalman.', en: 'Each service price comes from the database, never from the browser, and the server rejects overlapping bookings.' },
+      { es: 'El precio de cada servicio sale de la base de datos, nunca del navegador, y la cita solo se guarda si el barbero sigue libre en ese instante (una sola instrucción SQL).', en: 'Each service price comes from the database, never from the browser, and a booking is only saved if the barber is still free at that instant (a single SQL statement).' },
       { es: 'escapeHtml en todo lo que se pinta, cabeceras X-Frame-Options y nosniff, y un código de cancelación aleatorio que no se puede adivinar.', en: 'escapeHtml on everything rendered, X-Frame-Options and nosniff headers, and a random cancellation code that cannot be guessed.' },
     ],
   },

@@ -82,7 +82,7 @@
       <div class="filtros" role="group" aria-label="Filtrar proyectos por tecnología">
           <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos <span>18</span></button>
           <button type="button" class="filtro" data-filtro="javascript" aria-pressed="false">JavaScript <span>13</span></button>
-          <button type="button" class="filtro" data-filtro="node" aria-pressed="false">Node.js <span>5</span></button>
+          <button type="button" class="filtro" data-filtro="node" aria-pressed="false">Node.js <span>4</span></button>
           <button type="button" class="filtro" data-filtro="php" aria-pressed="false">PHP <span>4</span></button>
           <button type="button" class="filtro" data-filtro="java" aria-pressed="false">Java <span>2</span></button>
           <button type="button" class="filtro" data-filtro="bd" aria-pressed="false">Bases de datos <span>4</span></button>
@@ -171,7 +171,7 @@
           </div>
         </article>
 
-        <article class="destacado" data-etiquetas="node javascript bd en-vivo">
+        <article class="destacado" data-etiquetas="bd javascript en-vivo">
           <div class="medios">
             <a class="captura" href="galeria.html?p=doo-barber#foto-1" aria-label="Ver Doo Barber en la galería, foto 1">
               <img src="img/galeria/doo-barber/01-reserva.webp" alt="Doo Barber: Página pública para reservar." width="1366" height="820" loading="lazy">
@@ -187,7 +187,7 @@
             <p>El cliente elige servicio, barbero, fecha y hora, y reserva en menos de un minuto sin llamar. El dueño tiene un panel con su agenda, citas sin reserva, bloqueos de horario y reportes. Cada barbería puede poner su propio color y logo.</p>
             <ul class="aportes">
               <li><strong>Agenda sin empalmes:</strong> horario semanal, duración de cada servicio y horas bloqueadas; el servidor calcula qué horas quedan libres.</li>
-              <li><strong>Seguridad:</strong> contraseña con hash, sesiones con token, precios que siempre vienen del servidor y protección contra XSS.</li>
+              <li><strong>Seguridad:</strong> contraseña guardada como secreto de Cloudflare, sesiones con token, precios que siempre vienen del servidor y protección contra XSS.</li>
               <li>Avisos por WhatsApp con mensajes precargados.</li>
               <li>Lo trabajé por secciones, cada una en su propia rama y pull request.</li>
             </ul>
@@ -195,21 +195,21 @@
               <summary><svg class="candado" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Seguridad</span><small>5 medidas</small></summary>
               <div class="contenido-seguridad">
                 <ul>
-                  <li>Contraseña del dueño con scrypt y sal aleatoria, comparada en tiempo constante (timingSafeEqual).</li>
+                  <li>La contraseña del dueño es un secreto de Cloudflare (no está en la base ni en el código) y se compara con hashes SHA-256 en tiempo constante.</li>
                   <li>Después de 5 intentos fallidos desde la misma IP, el acceso se bloquea 15 minutos.</li>
                   <li>Token de sesión aleatorio de 32 bytes; en la base solo se guarda su hash SHA-256 y caduca a los 7 días.</li>
-                  <li>El precio de cada servicio sale de la base de datos, nunca del navegador, y el servidor rechaza citas que se empalman.</li>
+                  <li>El precio de cada servicio sale de la base de datos, nunca del navegador, y la cita solo se guarda si el barbero sigue libre en ese instante (una sola instrucción SQL).</li>
                   <li>escapeHtml en todo lo que se pinta, cabeceras X-Frame-Options y nosniff, y un código de cancelación aleatorio que no se puede adivinar.</li>
                 </ul>
               </div>
             </details>
-            <ul class="tecnologias"><li>Node.js</li><li>Express</li><li>SQLite</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+            <ul class="tecnologias"><li>Cloudflare Workers</li><li>Hono</li><li>D1 (SQLite)</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
             <div class="enlaces">
               <a class="ver-galeria" href="galeria.html?p=doo-barber">Ver galería · 11 fotos →</a>
               <a class="ver-vivo" href="https://doo-barber.onrender.com/" target="_blank" rel="noopener">Ver en vivo →</a>
               <a href="https://github.com/luisito2806/PW" target="_blank" rel="noopener">Código en GitHub →</a>
             </div>
-            <p class="nota-demo">Puedes hacer una reserva de prueba. Al estar en un servidor gratuito, puede tardar alrededor de un minuto en despertar.</p>
+            <p class="nota-demo">Puedes hacer una reserva de prueba. Es una copia aparte de la que enseño en las barberías, así que puedes probar con confianza.</p>
           </div>
         </article>
 
@@ -680,7 +680,6 @@
           <p>Ninguna contraseña se guarda en texto plano: se guarda un hash con sal (bcrypt o scrypt) y se compara en tiempo constante.</p>
           <p class="donde">Dónde lo apliqué</p>
           <ul>
-            <li><a href="galeria.html?p=doo-barber#foto-6">Doo Barber: scrypt con sal aleatoria</a></li>
             <li><a href="galeria.html?p=minisuper#foto-1">Mini Súper: bcrypt</a></li>
             <li><a href="galeria.html?p=tecnoaula#foto-1">TecnoAula: password_hash</a></li>
             <li><a href="galeria.html?p=calificaciones#foto-2">Portal de calificaciones</a></li>
@@ -753,7 +752,8 @@
           <p class="donde">Dónde lo apliqué</p>
           <ul>
             <li><a href="galeria.html?p=minisuper#foto-5">Mini Súper: transacción con bloqueo de filas</a></li>
-            <li><a href="galeria.html?p=doo-barber#foto-4">Doo Barber: fila de reservas sin empalmes</a></li>
+            <li><a href="galeria.html?p=doo-barber#foto-4">Doo Barber: reserva atómica en SQL, sin empalmes</a></li>
+            <li><a href="galeria.html?p=doo-barber#foto-6">Doo Barber: contraseña como secreto de Cloudflare</a></li>
             <li><a href="galeria.html?p=tecnoaula#foto-7">TecnoAula: config.php fuera del repo</a></li>
           </ul>
         </article>

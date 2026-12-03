@@ -82,7 +82,7 @@
       <div class="filtros" role="group" aria-label="Filter projects by technology">
           <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">All <span>18</span></button>
           <button type="button" class="filtro" data-filtro="javascript" aria-pressed="false">JavaScript <span>13</span></button>
-          <button type="button" class="filtro" data-filtro="node" aria-pressed="false">Node.js <span>5</span></button>
+          <button type="button" class="filtro" data-filtro="node" aria-pressed="false">Node.js <span>4</span></button>
           <button type="button" class="filtro" data-filtro="php" aria-pressed="false">PHP <span>4</span></button>
           <button type="button" class="filtro" data-filtro="java" aria-pressed="false">Java <span>2</span></button>
           <button type="button" class="filtro" data-filtro="bd" aria-pressed="false">Databases <span>4</span></button>
@@ -171,7 +171,7 @@
           </div>
         </article>
 
-        <article class="destacado" data-etiquetas="node javascript bd en-vivo">
+        <article class="destacado" data-etiquetas="bd javascript en-vivo">
           <div class="medios">
             <a class="captura" href="galeria.html?p=doo-barber#foto-1" aria-label="See Doo Barber in the gallery, photo 1">
               <img src="../img/galeria/doo-barber/01-reserva.webp" alt="Doo Barber: Public booking page." width="1366" height="820" loading="lazy">
@@ -187,7 +187,7 @@
             <p>Clients choose a service, barber, date and time, and book in under a minute without calling. The owner gets a dashboard with the schedule, walk-ins, blocked hours and reports. Each barbershop can set its own color and logo.</p>
             <ul class="aportes">
               <li><strong>No double-booking:</strong> weekly hours, service duration and blocked hours; the server works out which times are free.</li>
-              <li><strong>Security:</strong> hashed password, token sessions, prices that always come from the server and XSS protection.</li>
+              <li><strong>Security:</strong> password kept as a Cloudflare secret, token sessions, prices that always come from the server and XSS protection.</li>
               <li>WhatsApp notifications with prefilled messages.</li>
               <li>I worked section by section, each on its own branch and pull request.</li>
             </ul>
@@ -195,21 +195,21 @@
               <summary><svg class="candado" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Security</span><small>5 measures</small></summary>
               <div class="contenido-seguridad">
                 <ul>
-                  <li>Owner's password hashed with scrypt and a random salt, compared in constant time (timingSafeEqual).</li>
+                  <li>The owner's password is a Cloudflare secret (not in the database or the code), compared as SHA-256 hashes in constant time.</li>
                   <li>After 5 failed attempts from the same IP, login is locked for 15 minutes.</li>
                   <li>Random 32-byte session token; only its SHA-256 hash is stored, and it expires after 7 days.</li>
-                  <li>Each service price comes from the database, never from the browser, and the server rejects overlapping bookings.</li>
+                  <li>Each service price comes from the database, never from the browser, and a booking is only saved if the barber is still free at that instant (a single SQL statement).</li>
                   <li>escapeHtml on everything rendered, X-Frame-Options and nosniff headers, and a random cancellation code that cannot be guessed.</li>
                 </ul>
               </div>
             </details>
-            <ul class="tecnologias"><li>Node.js</li><li>Express</li><li>SQLite</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+            <ul class="tecnologias"><li>Cloudflare Workers</li><li>Hono</li><li>D1 (SQLite)</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
             <div class="enlaces">
               <a class="ver-galeria" href="galeria.html?p=doo-barber">See gallery · 11 photos →</a>
               <a class="ver-vivo" href="https://doo-barber.onrender.com/" target="_blank" rel="noopener">See it live →</a>
               <a href="https://github.com/luisito2806/PW" target="_blank" rel="noopener">Code on GitHub →</a>
             </div>
-            <p class="nota-demo">You can make a test booking. It runs on a free server, so it may take about a minute to wake up.</p>
+            <p class="nota-demo">You can make a test booking. It is a separate copy from the one I show to barbershops, so feel free to try it.</p>
           </div>
         </article>
 
@@ -680,7 +680,6 @@
           <p>No password is stored in plain text: a salted hash (bcrypt or scrypt) is stored and compared in constant time.</p>
           <p class="donde">Where I applied it</p>
           <ul>
-            <li><a href="galeria.html?p=doo-barber#foto-6">Doo Barber: scrypt with random salt</a></li>
             <li><a href="galeria.html?p=minisuper#foto-1">Mini Súper: bcrypt</a></li>
             <li><a href="galeria.html?p=tecnoaula#foto-1">TecnoAula: password_hash</a></li>
             <li><a href="galeria.html?p=calificaciones#foto-2">Grades portal</a></li>
@@ -753,7 +752,8 @@
           <p class="donde">Where I applied it</p>
           <ul>
             <li><a href="galeria.html?p=minisuper#foto-5">Mini Súper: transaction with row locks</a></li>
-            <li><a href="galeria.html?p=doo-barber#foto-4">Doo Barber: booking queue with no double-booking</a></li>
+            <li><a href="galeria.html?p=doo-barber#foto-4">Doo Barber: atomic SQL booking, no double-booking</a></li>
+            <li><a href="galeria.html?p=doo-barber#foto-6">Doo Barber: password kept as a Cloudflare secret</a></li>
             <li><a href="galeria.html?p=tecnoaula#foto-7">TecnoAula: config.php kept out of the repo</a></li>
           </ul>
         </article>

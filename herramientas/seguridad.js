@@ -11,7 +11,6 @@ module.exports = [
       en: 'No password is stored in plain text: a salted hash (bcrypt or scrypt) is stored and compared in constant time.',
     },
     casos: [
-      { slug: 'doo-barber', foto: '05-login', texto: { es: 'Doo Barber: scrypt con sal aleatoria', en: 'Doo Barber: scrypt with random salt' } },
       { slug: 'minisuper', foto: '01-login', texto: { es: 'Mini Súper: bcrypt', en: 'Mini Súper: bcrypt' } },
       { slug: 'tecnoaula', foto: '01-login', texto: { es: 'TecnoAula: password_hash', en: 'TecnoAula: password_hash' } },
       { slug: 'calificaciones', foto: '02-registro', texto: { es: 'Portal de calificaciones', en: 'Grades portal' } },
@@ -105,7 +104,8 @@ module.exports = [
     },
     casos: [
       { slug: 'minisuper', foto: '05-venta-cobrada', texto: { es: 'Mini Súper: transacción con bloqueo de filas', en: 'Mini Súper: transaction with row locks' } },
-      { slug: 'doo-barber', foto: '03b-confirmar', texto: { es: 'Doo Barber: fila de reservas sin empalmes', en: 'Doo Barber: booking queue with no double-booking' } },
+      { slug: 'doo-barber', foto: '03b-confirmar', texto: { es: 'Doo Barber: reserva atómica en SQL, sin empalmes', en: 'Doo Barber: atomic SQL booking, no double-booking' } },
+      { slug: 'doo-barber', foto: '05-login', texto: { es: 'Doo Barber: contraseña como secreto de Cloudflare', en: 'Doo Barber: password kept as a Cloudflare secret' } },
       { slug: 'tecnoaula', foto: '08-configuracion', texto: { es: 'TecnoAula: config.php fuera del repo', en: 'TecnoAula: config.php kept out of the repo' } },
     ],
   },

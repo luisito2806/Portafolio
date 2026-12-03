@@ -85,7 +85,7 @@ module.exports = [
   {
     slug: 'doo-barber',
     demo: 'https://doo-barber.onrender.com/',
-    demoNota: 'Puedes hacer una reserva de prueba. Al estar en un servidor gratuito, puede tardar alrededor de un minuto en despertar.',
+    demoNota: 'Puedes hacer una reserva de prueba. Es una copia aparte de la que enseño en las barberías, así que puedes probar con confianza.',
     titulo: 'Doo Barber',
     etiqueta: 'Proyecto personal',
     queEs: 'Sistema de citas para barberías, pensado para venderse a varios negocios.',
@@ -94,11 +94,11 @@ module.exports = [
     ],
     aportes: [
       'Agenda sin empalmes: horario semanal, duración de cada servicio y horas bloqueadas; el servidor calcula qué horas quedan libres.',
-      'Seguridad: contraseña con hash, sesiones con token, precios que siempre vienen del servidor y protección contra XSS.',
+      'Seguridad: contraseña guardada como secreto de Cloudflare, sesiones con token, precios que siempre vienen del servidor y protección contra XSS.',
       'Avisos por WhatsApp con mensajes precargados.',
       'Lo trabajé por secciones, cada una en su propia rama y pull request.',
     ],
-    tecnologias: ['Node.js', 'Express', 'SQLite', 'JavaScript', 'HTML', 'CSS'],
+    tecnologias: ['Cloudflare Workers', 'Hono', 'D1 (SQLite)', 'JavaScript', 'HTML', 'CSS'],
     repo: GH + 'PW',
     fotos: [
       ['01-reserva', 'Página pública para reservar.'],
