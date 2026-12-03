@@ -1331,6 +1331,13 @@ footer {
 }
 
 @media print {
+  /* Al imprimir no se desliza: muestra también lo que aparece con animación */
+  html .revelar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   .cv-acciones {
     display: none;
   }
